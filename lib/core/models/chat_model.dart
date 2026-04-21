@@ -8,6 +8,7 @@ class ChatModel {
   final DateTime createdAt;
   final String? otherUserName; // Helper field for UI
   final String? otherUserImage; // Helper field for UI
+  final String? otherUserZegoId; // Helper field for ZegoCloud
 
   const ChatModel({
     required this.id,
@@ -18,6 +19,7 @@ class ChatModel {
     required this.createdAt,
     this.otherUserName,
     this.otherUserImage,
+    this.otherUserZegoId,
   });
 
   factory ChatModel.fromJson(Map<String, dynamic> json, {String? currentUserId}) {
@@ -36,6 +38,7 @@ class ChatModel {
 
     String? otherName;
     String? otherImg;
+    String? otherZegoId;
 
     // Logic to determine other user based on who is logged in
     final patientIdStr = json['patient_id']?.toString();
@@ -46,15 +49,18 @@ class ChatModel {
         // I am the patient, other is doctor
         otherName = doctorUserData?['full_name'];
         otherImg = doctorUserData?['image'];
+        otherZegoId = doctorUserData?['zego_id']?.toString();
       } else {
         // I am the doctor (or anyone else), other is patient
         otherName = patientUserData?['full_name'];
         otherImg = patientUserData?['image'];
+        otherZegoId = patientUserData?['zego_id']?.toString();
       }
     } else {
       // Fallback
       otherName = doctorUserData?['full_name'] ?? patientUserData?['full_name'];
       otherImg = doctorUserData?['image'] ?? patientUserData?['image'];
+      otherZegoId = doctorUserData?['zego_id']?.toString() ?? patientUserData?['zego_id']?.toString();
     }
 
     return ChatModel(
@@ -70,6 +76,7 @@ class ChatModel {
           : DateTime.now(),
       otherUserName: otherName,
       otherUserImage: otherImg,
+      otherUserZegoId: otherZegoId,
     );
   }
 
@@ -91,6 +98,7 @@ class ChatModel {
     DateTime? createdAt,
     String? otherUserName,
     String? otherUserImage,
+    String? otherUserZegoId,
   }) {
     return ChatModel(
       id: id ?? this.id,
@@ -101,6 +109,7 @@ class ChatModel {
       createdAt: createdAt ?? this.createdAt,
       otherUserName: otherUserName ?? this.otherUserName,
       otherUserImage: otherUserImage ?? this.otherUserImage,
+      otherUserZegoId: otherUserZegoId ?? this.otherUserZegoId,
     );
   }
 }

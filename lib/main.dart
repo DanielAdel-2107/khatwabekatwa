@@ -1,14 +1,26 @@
+import 'package:firebase_messaging/firebase_messaging.dart';
+import 'package:flutter/services.dart';
 import 'package:khatwabekatwa/core/di/dependancy_injection.dart';
 import 'package:flutter/material.dart';
+import 'package:khatwabekatwa/core/local_notifications/local_notifications_services.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 import 'dart:async';
 import 'package:custom_quick_alert/custom_quick_alert.dart';
-import 'package:device_preview/device_preview.dart';
 import 'package:khatwabekatwa/app/my_app.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:flutter_cache_manager/flutter_cache_manager.dart';
 import 'package:package_info_plus/package_info_plus.dart';
-import 'package:khatwabekatwa/core/local_notifications/local_notifications_services.dart';
+import 'package:firebase_core/firebase_core.dart';
+import 'firebase_options.dart';
+import 'package:zego_uikit/zego_uikit.dart';
+import 'package:zego_uikit_prebuilt_call/zego_uikit_prebuilt_call.dart';
+import 'package:zego_uikit_signaling_plugin/zego_uikit_signaling_plugin.dart';
+
+Future<void> firebaseMessagingBackgroundHandler(RemoteMessage message) async {
+  print("Handling a background message: ${message.messageId}");
+}
+
+final navigatorKey = GlobalKey<NavigatorState>();
 
 Future<void> clearOldCacheIfNeeded() async {
   final prefs = await SharedPreferences.getInstance();
@@ -24,9 +36,9 @@ Future<void> clearOldCacheIfNeeded() async {
   }
 }
 
-
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
+  await Firebase.initializeApp(options: DefaultFirebaseOptions.currentPlatform);
   await LocalNotificationsServices.init();
   await Supabase.initialize(
     url: "https://rzoderuicprjlniltppr.supabase.co",
@@ -35,6 +47,21 @@ Future<void> main() async {
   );
   await setupDI();
   await clearOldCacheIfNeeded();
-  runApp(DevicePreview(enabled: false, builder: (context) => MyApp()));
+  FirebaseMessaging.onBackgroundMessage(firebaseMessagingBackgroundHandler);
+  // await getIt<NotificationsHelper>().initNotifications();
+  // getIt<NotificationsHelper>().setupFirebaseMessaging();
+  final bool permissionGranted =
+      await LocalNotificationsServices.requestNotificationPermission();
+  if (!permissionGranted) {
+    SystemNavigator.pop();
+    return;
+  }
+  ZegoUIKitPrebuiltCallInvitationService().setNavigatorKey(navigatorKey);
+  await ZegoUIKit().initLog().then((value) async {
+    ZegoUIKitPrebuiltCallInvitationService().useSystemCallingUI([
+      ZegoUIKitSignalingPlugin(),
+    ]);
+    runApp(const MyApp());
+  });
   CustomQuickAlert.initialize(navigatorKey);
 }

@@ -2,6 +2,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:khatwabekatwa/core/di/dependancy_injection.dart';
 import 'package:khatwabekatwa/core/network/supabase/auth/sign_in_with_password.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
+import 'package:khatwabekatwa/core/helpers/zego_services.dart';
 import 'sign_in_state.dart';
 
 class SignInCubit extends Cubit<SignInState> {
@@ -20,7 +21,7 @@ class SignInCubit extends Cubit<SignInState> {
         // 2. Fetch user role from 'users' table
         final userDoc = await supabase
             .from('users')
-            .select('role')
+            .select('role, full_name, zego_id')
             .eq('id', currentUser.id)
             .maybeSingle();
 
@@ -30,6 +31,20 @@ class SignInCubit extends Cubit<SignInState> {
         }
 
         final String role = userDoc['role']?.toString().toLowerCase() ?? 'patient';
+
+        // Initialize ZegoCloud if full_name and zego_id are available
+        final zegoId = userDoc['zego_id'];
+        final fullName = userDoc['full_name'];
+        if (zegoId != null && fullName != null) {
+          try {
+            await ZegoServices.onUserLogin(
+              userId: zegoId.toString(),
+              userName: fullName.toString(),
+            );
+          } catch (e) {
+            // Log or ignore Zego init error to not block login
+          }
+        }
 
         // Admin does not need to complete a profile in patients or doctors table
         if (role == 'admin') {

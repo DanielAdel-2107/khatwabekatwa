@@ -8,6 +8,7 @@ import 'package:khatwabekatwa/core/utils/sizes/sized_config.dart';
 import 'package:khatwabekatwa/core/utils/styles/app_text_styles.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 import 'package:khatwabekatwa/core/cache/cache_helper.dart';
+import 'package:khatwabekatwa/core/helpers/zego_services.dart';
 
 class SplashScreen extends StatefulWidget {
   const SplashScreen({super.key});
@@ -42,7 +43,7 @@ class _SplashScreenState extends State<SplashScreen> {
         final userId = session.user.id;
         final userDoc = await supabase
             .from('users')
-            .select('role')
+            .select('role, full_name, zego_id')
             .eq('id', userId)
             .maybeSingle();
 
@@ -54,6 +55,19 @@ class _SplashScreenState extends State<SplashScreen> {
         }
 
         final String role = userDoc['role'];
+        final zegoId = userDoc['zego_id'];
+        final fullName = userDoc['full_name'];
+
+        if (zegoId != null && fullName != null) {
+          try {
+            await ZegoServices.onUserLogin(
+              userId: zegoId.toString(),
+              userName: fullName.toString(),
+            );
+          } catch (e) {
+            // Ignore error so it doesn't block routing
+          }
+        }
 
         if (role == 'admin') {
           _navigateTo(RouteNames.adminDashboardScreen);

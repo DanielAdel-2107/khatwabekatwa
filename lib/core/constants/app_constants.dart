@@ -13,6 +13,10 @@ class AppConstants {
     'Podiatrist',
     'Other',
   ];
+  static int appId = 2023597513;
+  static String appSign =
+      "4f697a32caabb85ffa45344b30b52439a38334fed425b7d3393f2c6574eeef79";
+  static String resourceId = "khatwabekhatwa-bdd4d";
 
   static const List<String> diabetesTypes = [
     'Type 1',
@@ -23,8 +27,5 @@ class AppConstants {
     'Other',
   ];
 
-  static const List<String> sugarTypes = [
-    'mg/dL',
-    'mmol/L',
-  ];
+  static const List<String> sugarTypes = ['mg/dL', 'mmol/L'];
 }

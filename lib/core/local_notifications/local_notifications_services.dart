@@ -146,6 +146,55 @@ class LocalNotificationsServices {
     );
   }
 
+  static Future<bool> requestNotificationPermission() async {
+    final FlutterLocalNotificationsPlugin flutterLocalNotificationsPlugin =
+        FlutterLocalNotificationsPlugin();
+    final bool? isGranted = await flutterLocalNotificationsPlugin
+        .resolvePlatformSpecificImplementation<
+          AndroidFlutterLocalNotificationsPlugin
+        >()
+        ?.requestNotificationsPermission();
+
+    // رجع true لو اتقبل، false لو لا (أو null، هنعاملها زي false)
+    return isGranted ?? false;
+  }
+
+  static Future<void> showBasicNotification({
+    required int id,
+    required String title,
+    required String body,
+  }) async {
+    final bool? isGranted = await flutterLocalNotificationsPlugin
+        .resolvePlatformSpecificImplementation<
+          AndroidFlutterLocalNotificationsPlugin
+        >()
+        ?.requestNotificationsPermission();
+    if (isGranted == true) {
+    } else {
+      requestNotificationPermission();
+    }
+
+    NotificationDetails notificationDetails = NotificationDetails(
+      android: AndroidNotificationDetails(
+        "channel_id",
+        "channel_name",
+        importance: Importance.high,
+        priority: Priority.high,
+        channelShowBadge: true,
+        enableLights: true,
+        enableVibration: true,
+        visibility: NotificationVisibility.public,
+      ),
+    );
+    await flutterLocalNotificationsPlugin.show(
+      id,
+      title,
+      body,
+      notificationDetails,
+      payload: 'Default_Sound',
+    );
+  }
+
   // SCHEDULE SUGAR CHECK REMINDERS
   static Future<void> scheduleSugarCheckReminders(
     String morningTime,

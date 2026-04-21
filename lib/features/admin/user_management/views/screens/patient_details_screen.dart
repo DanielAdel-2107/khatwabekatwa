@@ -77,7 +77,29 @@ class PatientDetailsScreen extends StatelessWidget {
                       shape: BoxShape.circle,
                       border: Border.all(color: Colors.white.withOpacity(0.4), width: 2),
                     ),
-                    child: const Icon(Icons.person_rounded, color: Colors.white, size: 36),
+                    child: ClipOval(
+                      child: (patient.image != null && patient.image!.isNotEmpty)
+                          ? Image.network(
+                              patient.image!,
+                              fit: BoxFit.cover,
+                              errorBuilder: (context, error, stackTrace) =>
+                                  const Icon(Icons.person_rounded, color: Colors.white, size: 36),
+                              loadingBuilder: (context, child, loadingProgress) {
+                                if (loadingProgress == null) return child;
+                                return Center(
+                                  child: CircularProgressIndicator(
+                                    value: loadingProgress.expectedTotalBytes != null
+                                        ? loadingProgress.cumulativeBytesLoaded /
+                                            loadingProgress.expectedTotalBytes!
+                                        : null,
+                                    color: Colors.white,
+                                    strokeWidth: 2,
+                                  ),
+                                );
+                              },
+                            )
+                          : const Icon(Icons.person_rounded, color: Colors.white, size: 36),
+                    ),
                   ),
                 ),
                 SizedBox(height: 10.r),

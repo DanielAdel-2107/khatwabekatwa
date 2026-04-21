@@ -7,6 +7,7 @@ import 'package:khatwabekatwa/core/utils/styles/app_text_styles.dart';
 import 'package:khatwabekatwa/features/chat/view_models/chat_cubit/chat_cubit.dart';
 import 'package:khatwabekatwa/features/chat/view_models/chat_cubit/chat_state.dart';
 import 'package:khatwabekatwa/features/chat/views/widgets/message_bubble.dart';
+import 'package:khatwabekatwa/core/helpers/zego_services.dart';
 
 class ChatDetailScreen extends StatefulWidget {
   final ChatModel chat;
@@ -32,6 +33,22 @@ class _ChatDetailScreenState extends State<ChatDetailScreen> {
     context.read<ChatCubit>().listenToMessages(widget.chat.id);
   }
 
+  void _startCall({required bool isVideo}) {
+    final otherZegoId = widget.chat.otherUserZegoId;
+    if (otherZegoId == null) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(content: Text('Cannot call user. User offline or not configured.')),
+      );
+      return;
+    }
+    
+    ZegoServices.callWithZego(
+      isVideoCall: isVideo,
+      userId: otherZegoId,
+      userName: widget.otherUserName,
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -53,6 +70,17 @@ class _ChatDetailScreenState extends State<ChatDetailScreen> {
             onPressed: () => Navigator.pop(context),
           ),
         ),
+        actions: [
+          IconButton(
+            icon: const Icon(Icons.call, color: AppColors.primary),
+            onPressed: () => _startCall(isVideo: false),
+          ),
+          IconButton(
+            icon: const Icon(Icons.videocam, color: AppColors.primary),
+            onPressed: () => _startCall(isVideo: true),
+          ),
+          const SizedBox(width: 8),
+        ],
       ),
       body: Column(
         children: [

@@ -88,7 +88,7 @@ class SelectRoleScreen extends StatelessWidget {
                                 RoleCard(
                                   title: 'Doctor',
                                   description: 'Provide professional medical consultations and manage your patients effectively.',
-                                  imagePath: AppImages.doctorRole,
+                                  iconData: Icons.medical_services_rounded,
                                   role: UserRole.doctor,
                                   isSelected: cubit.selectedRole == UserRole.doctor,
                                   onTap: () => cubit.selectRole(UserRole.doctor),
@@ -99,7 +99,7 @@ class SelectRoleScreen extends StatelessWidget {
                                 RoleCard(
                                   title: 'Patient',
                                   description: 'Monitor your health, track sugar levels, and connect with top diabetes specialists.',
-                                  imagePath: AppImages.patientRole,
+                                  iconData: Icons.person_rounded,
                                   role: UserRole.patient,
                                   isSelected: cubit.selectedRole == UserRole.patient,
                                   onTap: () => cubit.selectRole(UserRole.patient),

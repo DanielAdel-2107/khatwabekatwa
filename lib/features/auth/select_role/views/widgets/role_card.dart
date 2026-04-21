@@ -8,7 +8,7 @@ import 'package:khatwabekatwa/features/auth/select_role/view_models/select_role_
 class RoleCard extends StatelessWidget {
   final String title;
   final String description;
-  final String imagePath;
+  final IconData iconData;
   final UserRole role;
   final bool isSelected;
   final VoidCallback onTap;
@@ -17,7 +17,7 @@ class RoleCard extends StatelessWidget {
     super.key,
     required this.title,
     required this.description,
-    required this.imagePath,
+    required this.iconData,
     required this.role,
     required this.isSelected,
     required this.onTap,
@@ -63,14 +63,14 @@ class RoleCard extends StatelessWidget {
                     : AppColors.scaffoldBackground.withOpacity(0.5),
                 borderRadius: BorderRadius.circular(20),
               ),
-              child: ClipRRect(
-                borderRadius: BorderRadius.circular(20),
-                child: Image.asset(
-                  imagePath,
-                  fit: BoxFit.contain,
+              child: Center(
+                child: Icon(
+                  iconData,
+                  size: SizeConfig.width * 0.12,
+                  color: isSelected ? AppColors.primary : AppColors.textSecondary,
                 ).animate(target: isSelected ? 1 : 0)
                  .shimmer(duration: 1200.ms, color: Colors.white.withOpacity(0.2))
-                 .scale(begin: const Offset(1, 1), end: const Offset(1.1, 1.1)),
+                 .scale(begin: const Offset(1, 1), end: const Offset(1.2, 1.2)),
               ),
             ),
             SizedBox(width: SizeConfig.width * 0.04),

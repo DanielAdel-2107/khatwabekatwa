@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "174302198894",
+    "project_id": "khatwabekhatwa-bdd4d",
+    "storage_bucket": "khatwabekhatwa-bdd4d.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:174302198894:android:76a723fce95c35d74c3a7f",
+        "android_client_info": {
+          "package_name": "com.example.khatwabekatwa"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyANQUWP1ADtmpwpgHZ6LsfKOoTBK_1z5Ps"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
