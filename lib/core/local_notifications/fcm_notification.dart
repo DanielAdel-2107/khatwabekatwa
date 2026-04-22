@@ -20,8 +20,8 @@ class NotificationsHelper {
 
   // initialize firebase and local notifications
   Future<void> initNotifications() async {
-    NotificationSettings settings =
-        await _firebaseMessaging.getNotificationSettings();
+    NotificationSettings settings = await _firebaseMessaging
+        .getNotificationSettings();
     await LocalNotificationsServices.init();
     if (settings.authorizationStatus == AuthorizationStatus.notDetermined) {
       await _firebaseMessaging.requestPermission(
@@ -43,7 +43,8 @@ class NotificationsHelper {
     // create notification channel explicitly
     await flutterLocalNotificationsPlugin
         .resolvePlatformSpecificImplementation<
-            AndroidFlutterLocalNotificationsPlugin>()
+          AndroidFlutterLocalNotificationsPlugin
+        >()
         ?.createNotificationChannel(channel);
 
     // get device token
@@ -67,8 +68,9 @@ class NotificationsHelper {
   // get access token for firebase messaging
   Future<String?> getAccessToken() async {
     try {
-      String jsonString =
-          await rootBundle.loadString('assets/service-account.json');
+      String jsonString = await rootBundle.loadString(
+        'assets/khatwabekhatwa-bdd4d',
+      );
       final serviceAccountJson = jsonDecode(jsonString);
 
       List<String> scopes = [
@@ -109,19 +111,19 @@ class NotificationsHelper {
           "notification": {
             "sound": "default",
             "channel_id": "high_importance_channel",
-            "notification_priority": "PRIORITY_MAX"
-          }
+            "notification_priority": "PRIORITY_MAX",
+          },
         },
         "apns": {
           "payload": {
-            "aps": {"content_available": true}
-          }
+            "aps": {"content_available": true},
+          },
         },
         "data": {
           "type": type ?? "message",
           "click_action": "FLUTTER_NOTIFICATION_CLICK",
-        }
-      }
+        },
+      },
     };
   }
 
@@ -140,19 +142,19 @@ class NotificationsHelper {
           "notification": {
             "sound": "default",
             "channel_id": "high_importance_channel",
-            "notification_priority": "PRIORITY_MAX"
-          }
+            "notification_priority": "PRIORITY_MAX",
+          },
         },
         "apns": {
           "payload": {
-            "aps": {"content_available": true}
-          }
+            "aps": {"content_available": true},
+          },
         },
         "data": {
           "type": type ?? "message",
           "click_action": "FLUTTER_NOTIFICATION_CLICK",
-        }
-      }
+        },
+      },
     };
   }
 

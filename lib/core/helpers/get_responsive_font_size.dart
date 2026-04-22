@@ -1,6 +1,7 @@
 
 import 'package:khatwabekatwa/app/my_app.dart';
 import 'package:flutter/material.dart';
+import 'package:khatwabekatwa/main.dart';
 
 double getResponsiveFontSize({required double fontSize}) {
   double scaleFactor = getScaleFactor();

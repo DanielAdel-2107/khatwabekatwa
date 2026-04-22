@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:custom_quick_alert/custom_quick_alert.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:khatwabekatwa/core/models/chat_model.dart';
 import 'package:khatwabekatwa/core/models/doctor_model.dart';
@@ -36,8 +37,8 @@ class _ChatDetailScreenState extends State<ChatDetailScreen> {
   void _startCall({required bool isVideo}) {
     final otherZegoId = widget.chat.otherUserZegoId;
     if (otherZegoId == null) {
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text('Cannot call user. User offline or not configured.')),
+      CustomQuickAlert.error(
+        message: 'Cannot start the call because the recipient has not configured ZegoCloud yet or their session is invalid.',
       );
       return;
     }

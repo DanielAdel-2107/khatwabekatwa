@@ -1,4 +1,3 @@
-
 import 'dart:async';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:khatwabekatwa/core/di/dependancy_injection.dart';
@@ -28,7 +27,7 @@ class ChatCubit extends Cubit<ChatState> {
       // 1. Check if chat exists specifically for these two participants
       final existingChat = await _supabase
           .from('chats')
-          .select()
+          .select('*, doctor:doctors(*, users(*)), patient:patients(*, users(*))')
           .eq('patient_id', patientId)
           .eq('doctor_id', doctorId)
           .maybeSingle();
@@ -42,7 +41,7 @@ class ChatCubit extends Cubit<ChatState> {
       final newChat = await _supabase.from('chats').insert({
         'patient_id': patientId,
         'doctor_id': doctorId,
-      }).select().single();
+      }).select('*, doctor:doctors(*, users(*)), patient:patients(*, users(*))').single();
 
       emit(ChatCreated(ChatModel.fromJson(newChat, currentUserId: userId)));
     } catch (e) {

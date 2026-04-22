@@ -47,15 +47,15 @@ Future<void> main() async {
   );
   await setupDI();
   await clearOldCacheIfNeeded();
-  FirebaseMessaging.onBackgroundMessage(firebaseMessagingBackgroundHandler);
-  // await getIt<NotificationsHelper>().initNotifications();
-  // getIt<NotificationsHelper>().setupFirebaseMessaging();
-  final bool permissionGranted =
-      await LocalNotificationsServices.requestNotificationPermission();
-  if (!permissionGranted) {
-    SystemNavigator.pop();
-    return;
-  }
+  // FirebaseMessaging.onBackgroundMessage(firebaseMessagingBackgroundHandler);
+  
+  // // Request Zego permissions
+  // await [
+  //   Permission.camera,
+  //   Permission.microphone,
+  //   Permission.notification,
+  // ].request();
+
   ZegoUIKitPrebuiltCallInvitationService().setNavigatorKey(navigatorKey);
   await ZegoUIKit().initLog().then((value) async {
     ZegoUIKitPrebuiltCallInvitationService().useSystemCallingUI([

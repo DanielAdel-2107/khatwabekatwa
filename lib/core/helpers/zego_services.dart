@@ -8,15 +8,13 @@ class ZegoServices {
     required String userId,
     required String userName,
   }) async {
-    /// تأكد أن القيم بالفعل String
     final String finalUserId = userId.toString();
     final String finalUserName = userName.toString();
-
     await ZegoUIKitPrebuiltCallInvitationService().init(
       appID: AppConstants.appId,
       appSign: AppConstants.appSign,
-      userID: finalUserId, // لازم String
-      userName: finalUserName, // لازم String
+      userID: finalUserId,
+      userName: finalUserName,
       plugins: [ZegoUIKitSignalingPlugin()],
     );
   }

@@ -65,7 +65,7 @@ class _SplashScreenState extends State<SplashScreen> {
               userName: fullName.toString(),
             );
           } catch (e) {
-            // Ignore error so it doesn't block routing
+            debugPrint('❌ SplashScreen: Zego initialization failed for user $zegoId: $e');
           }
         }
 
