@@ -54,7 +54,7 @@ class CompleteProfileCubit extends Cubit<CompleteProfileState> {
   void updateLocation(double lat, double lng) {
     _latitude = lat;
     _longitude = lng;
-    emit(LocationCaptured(latitude: lat, longitude: lng));
+    emit(LocationSelected(latitude: lat, longitude: lng));
   }
 
   Future<void> savePatientProfile({
@@ -85,6 +85,13 @@ class CompleteProfileCubit extends Cubit<CompleteProfileState> {
         return;
       }
 
+      if (_latitude == null || _longitude == null) {
+        emit(
+          CompleteProfileError(message: "Please capture your home location"),
+        );
+        return;
+      }
+
       if (_profileImage == null) {
         emit(CompleteProfileError(message: "Please select your profile photo"));
         return;
@@ -97,7 +104,7 @@ class CompleteProfileCubit extends Cubit<CompleteProfileState> {
       // 1. Upload Profile Image
       final String? profileImageUrl = await uploadFileToSupabaseStorage(
         file: _profileImage!,
-        pucketName: 'user_avatars',
+        bucketName: 'user_avatars',
       );
 
       if (profileImageUrl == null) {
@@ -120,6 +127,8 @@ class CompleteProfileCubit extends Cubit<CompleteProfileState> {
         'diabetes_type': diabetesType,
         'isf': double.tryParse(isf),
         'carb_ratio': double.tryParse(carbRatio),
+        'latitude': _latitude,
+        'longitude': _longitude,
       });
 
       emit(CompleteProfileSuccess());
@@ -179,7 +188,7 @@ class CompleteProfileCubit extends Cubit<CompleteProfileState> {
       // 1. Upload Profile Image
       final String? profileImageUrl = await uploadFileToSupabaseStorage(
         file: _profileImage!,
-        pucketName: 'user_avatars',
+        bucketName: 'user_avatars',
       );
 
       if (profileImageUrl == null) {
@@ -195,7 +204,7 @@ class CompleteProfileCubit extends Cubit<CompleteProfileState> {
       // 3. Upload License Image
       final String? licenseUrl = await uploadFileToSupabaseStorage(
         file: _licenseImage!,
-        pucketName: 'doctor_licenses',
+        bucketName: 'doctor_licenses',
       );
 
       if (licenseUrl == null) {

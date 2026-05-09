@@ -28,3 +28,9 @@ class LocationCaptured extends CompleteProfileState {
   final double longitude;
   LocationCaptured({required this.latitude, required this.longitude});
 }
+
+class LocationSelected extends CompleteProfileState {
+  final double latitude;
+  final double longitude;
+  LocationSelected({required this.latitude, required this.longitude});
+}

@@ -82,6 +82,8 @@ class PatientModel {
   final double? isf;
   final double? carbRatio;
   final double? targetSugar;
+  final double? latitude;
+  final double? longitude;
 
   PatientModel({
     required this.id,
@@ -93,6 +95,8 @@ class PatientModel {
     this.isf,
     this.carbRatio,
     this.targetSugar,
+    this.latitude,
+    this.longitude,
   });
 
   factory PatientModel.fromJson(Map<String, dynamic> json) {
@@ -106,6 +110,8 @@ class PatientModel {
       isf: json['isf']?.toDouble(),
       carbRatio: json['carb_ratio']?.toDouble(),
       targetSugar: json['target_sugar']?.toDouble(),
+      latitude: json['latitude']?.toDouble(),
+      longitude: json['longitude']?.toDouble(),
     );
   }
 }

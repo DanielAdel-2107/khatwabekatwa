@@ -89,6 +89,8 @@ CRITICAL COMMUNICATION RULES:
   Future<void> sendMessage(String text) async {
     if (state is ChatbotLoaded) {
       final currentState = state as ChatbotLoaded;
+      if (currentState.isTyping) return; // Prevent multiple messages while typing
+
       final newMessages = List<ChatMessage>.from(currentState.messages)
         ..add(ChatMessage(text: text, isUser: true, time: DateTime.now()));
 
@@ -99,13 +101,21 @@ CRITICAL COMMUNICATION RULES:
         
         if (state is ChatbotLoaded) {
           final updatedMessages = List<ChatMessage>.from((state as ChatbotLoaded).messages)
-            ..add(ChatMessage(text: response ?? "حدث خطأ في الاتصال بالسحابة الذكية.", isUser: false, time: DateTime.now()));
+            ..add(ChatMessage(
+              text: response ?? "عذراً، لم أستطع معالجة طلبك حالياً. يرجى المحاولة مرة أخرى.", 
+              isUser: false, 
+              time: DateTime.now()
+            ));
           emit(ChatbotLoaded(updatedMessages, isTyping: false));
         }
       } catch (e) {
         if (state is ChatbotLoaded) {
           final errorMessages = List<ChatMessage>.from((state as ChatbotLoaded).messages)
-            ..add(ChatMessage(text: "عذراً، واجهت مشكلة تقنية. يرجى المحاولة لاحقاً.", isUser: false, time: DateTime.now()));
+            ..add(ChatMessage(
+              text: "حدث خطأ غير متوقع. سأكون جاهزاً للرد عليك قريباً.", 
+              isUser: false, 
+              time: DateTime.now()
+            ));
           emit(ChatbotLoaded(errorMessages, isTyping: false));
         }
       }

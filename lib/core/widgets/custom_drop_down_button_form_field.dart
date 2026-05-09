@@ -42,7 +42,7 @@ class CustomDropDownButtonFormField<T> extends StatelessWidget {
           SizedBox(height: SizeConfig.height * 0.01),
         ],
         DropdownButtonFormField<T>(
-          initialValue: value,
+          value: value,
           selectedItemBuilder: (BuildContext context) {
             return items.map<Widget>((T item) {
               return Text(

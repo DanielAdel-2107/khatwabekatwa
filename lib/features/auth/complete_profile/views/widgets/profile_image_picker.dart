@@ -11,7 +11,6 @@ class ProfileImagePicker extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return BlocBuilder<CompleteProfileCubit, CompleteProfileState>(
-      buildWhen: (previous, current) => current is ProfileImagePicked,
       builder: (context, state) {
         final cubit = context.read<CompleteProfileCubit>();
         final File? image = cubit.profileImage;

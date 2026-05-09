@@ -8,7 +8,10 @@ import 'package:khatwabekatwa/core/utils/styles/app_text_styles.dart';
 import 'package:khatwabekatwa/core/widgets/custom_drop_down_button_form_field.dart';
 import 'package:khatwabekatwa/core/widgets/custom_elevated_button.dart';
 import 'package:khatwabekatwa/core/widgets/custom_text_form_field_with_title.dart';
+import 'package:google_maps_flutter/google_maps_flutter.dart';
 import 'package:khatwabekatwa/features/auth/complete_profile/view_models/cubit/complete_profile_cubit.dart';
+import 'package:khatwabekatwa/features/auth/complete_profile/view_models/cubit/complete_profile_state.dart';
+import 'package:khatwabekatwa/features/auth/complete_profile/views/widgets/location_picker.dart';
 import 'package:khatwabekatwa/features/auth/complete_profile/views/widgets/profile_image_picker.dart';
 
 class CompletePatientProfileBody extends StatefulWidget {
@@ -163,9 +166,32 @@ class _CompletePatientProfileBodyState extends State<CompletePatientProfileBody>
               ),
             ],
           ),
+          SizedBox(height: SizeConfig.height * 0.04),
+          _buildSectionTitle("Home Location", Icons.location_on_outlined),
+          SizedBox(height: SizeConfig.height * 0.02),
+          _buildLocationSection(context),
         ],
       ),
     ).animate().fadeIn(duration: 1.seconds, delay: 400.ms).slideY(begin: 0.1);
+  }
+
+  Widget _buildLocationSection(BuildContext context) {
+    final cubit = context.read<CompleteProfileCubit>();
+    return BlocBuilder<CompleteProfileCubit, CompleteProfileState>(
+      builder: (context, state) {
+        return LocationPicker(
+          initialLocation: cubit.latitude != null 
+              ? LatLng(cubit.latitude!, cubit.longitude!) 
+              : null,
+          isLoading: state is CompleteProfileLoading,
+          helpText: "Tap on map to select your home location",
+          onCaptureCurrent: () => cubit.captureLocation(),
+          onLocationSelected: (latLng) {
+            cubit.updateLocation(latLng.latitude, latLng.longitude);
+          },
+        );
+      },
+    );
   }
 
   Widget _buildSectionTitle(String title, IconData icon) {

@@ -14,7 +14,8 @@ class CompleteProfileScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     SizeConfig.init(context);
-    final String role = ModalRoute.of(context)!.settings.arguments as String;
+    final Object? args = ModalRoute.of(context)?.settings.arguments;
+    final String role = (args is String) ? args : 'patient'; // Default to patient if missing
 
     return Scaffold(
       backgroundColor: Colors.white,

@@ -66,5 +66,11 @@
 		<string>UIInterfaceOrientationLandscapeLeft</string>
 		<string>UIInterfaceOrientationLandscapeRight</string>
 	</array>
+	<key>NSLocationWhenInUseUsageDescription</key>
+	<string>We need your location to help you find the nearest clinics and show your location on the map.</string>
+	<key>NSCameraUsageDescription</key>
+	<string>We need camera access to allow you to take a profile picture and upload medical documents.</string>
+	<key>NSPhotoLibraryUsageDescription</key>
+	<string>We need gallery access to allow you to select a profile picture and upload medical documents.</string>
 </dict>
 </plist>

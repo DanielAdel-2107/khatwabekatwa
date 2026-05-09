@@ -3,25 +3,27 @@ import 'package:google_maps_flutter/google_maps_flutter.dart';
 import 'package:khatwabekatwa/core/utils/colors/app_colors.dart';
 import 'package:khatwabekatwa/core/utils/styles/app_text_styles.dart';
 
-class DoctorLocationPicker extends StatefulWidget {
+class LocationPicker extends StatefulWidget {
   final LatLng? initialLocation;
   final Function(LatLng) onLocationSelected;
   final VoidCallback onCaptureCurrent;
   final bool isLoading;
+  final String helpText;
 
-  const DoctorLocationPicker({
+  const LocationPicker({
     super.key,
     this.initialLocation,
     required this.onLocationSelected,
     required this.onCaptureCurrent,
     this.isLoading = false,
+    this.helpText = "Tap on map to select location",
   });
 
   @override
-  State<DoctorLocationPicker> createState() => _DoctorLocationPickerState();
+  State<LocationPicker> createState() => _LocationPickerState();
 }
 
-class _DoctorLocationPickerState extends State<DoctorLocationPicker> {
+class _LocationPickerState extends State<LocationPicker> {
   GoogleMapController? _mapController;
   Set<Marker> _markers = {};
   LatLng? _currentSelectedLocation;
@@ -36,7 +38,7 @@ class _DoctorLocationPickerState extends State<DoctorLocationPicker> {
   }
 
   @override
-  void didUpdateWidget(DoctorLocationPicker oldWidget) {
+  void didUpdateWidget(LocationPicker oldWidget) {
     super.didUpdateWidget(oldWidget);
     if (widget.initialLocation != oldWidget.initialLocation &&
         widget.initialLocation != null) {
@@ -135,7 +137,7 @@ class _DoctorLocationPickerState extends State<DoctorLocationPicker> {
                   borderRadius: BorderRadius.circular(20),
                 ),
                 child: Text(
-                  "Tap on map to select clinic location",
+                  widget.helpText,
                   style: AppTextStyles.title14BlackW600.copyWith(color: AppColors.primary),
                 ),
               ),

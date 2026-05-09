@@ -12,7 +12,7 @@ import 'package:google_maps_flutter/google_maps_flutter.dart';
 import 'package:khatwabekatwa/core/widgets/custom_text_form_field_with_title.dart';
 import 'package:khatwabekatwa/features/auth/complete_profile/view_models/cubit/complete_profile_cubit.dart';
 import 'package:khatwabekatwa/features/auth/complete_profile/view_models/cubit/complete_profile_state.dart';
-import 'package:khatwabekatwa/features/auth/complete_profile/views/widgets/doctor_location_picker.dart';
+import 'package:khatwabekatwa/features/auth/complete_profile/views/widgets/location_picker.dart';
 import 'package:khatwabekatwa/features/auth/complete_profile/views/widgets/profile_image_picker.dart';
 
 class CompleteDoctorProfileBody extends StatefulWidget {
@@ -119,7 +119,6 @@ class _CompleteDoctorProfileBodyState extends State<CompleteDoctorProfileBody> {
           _buildSectionTitle("Authentication", Icons.verified_user_outlined),
           SizedBox(height: SizeConfig.height * 0.015),
           BlocBuilder<CompleteProfileCubit, CompleteProfileState>(
-            buildWhen: (previous, current) => current is LicenseImagePicked,
             builder: (context, state) {
               return _buildUploadSection(context);
             },
@@ -133,11 +132,12 @@ class _CompleteDoctorProfileBodyState extends State<CompleteDoctorProfileBody> {
     final cubit = context.read<CompleteProfileCubit>();
     return BlocBuilder<CompleteProfileCubit, CompleteProfileState>(
       builder: (context, state) {
-        return DoctorLocationPicker(
+        return LocationPicker(
           initialLocation: cubit.latitude != null 
               ? LatLng(cubit.latitude!, cubit.longitude!) 
               : null,
           isLoading: state is CompleteProfileLoading,
+          helpText: "Tap on map to select clinic location",
           onCaptureCurrent: () => cubit.captureLocation(),
           onLocationSelected: (latLng) {
             cubit.updateLocation(latLng.latitude, latLng.longitude);
