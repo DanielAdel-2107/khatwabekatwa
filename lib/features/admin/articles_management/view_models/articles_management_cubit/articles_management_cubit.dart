@@ -58,7 +58,7 @@ class ArticlesManagementCubit extends Cubit<ArticlesManagementState> {
       if (imageFile != null) {
         imageUrl = await uploadFileToSupabaseStorage(
           file: imageFile, 
-          pucketName: 'articles',
+bucketName: 'articles',
         );
         
         if (imageUrl == null) {
